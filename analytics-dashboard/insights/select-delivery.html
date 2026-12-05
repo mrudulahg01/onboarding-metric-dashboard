@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose delivery | Checkout analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/checkout.html#select-delivery"><span aria-hidden="true">←</span> Checkout funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Checkout · Step 3 of 5</p>
+        <h1>Choose delivery</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Added details</dt>
+          <dd>7,275</dd>
+        </div>
+        <div>
+          <dt>Chose delivery</dt>
+          <dd>6,830</dd>
+        </div>
+        <div>
+          <dt>Drop-off</dt>
+          <dd>6.1%</dd>
+          <dd class="insight-metric-context">445 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 14.2% of all exits in the Checkout sample. Eligibility comes from completing the previous milestone, Add details.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>7.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 7%"></span></div>
+              <p>247 of 3,534 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>6.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 6%"></span></div>
+              <p>144 of 2,396 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>4.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 4%"></span></div>
+              <p>54 of 1,345 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Unclear delivery dates or unexpected fees may discourage customers from selecting an option.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“Standard delivery does not tell me when the order will arrive.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Clarify delivery options</h2>
+        <p>Show arrival dates and full fees beside each delivery choice.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Delivery-step completion rate</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Delivery complaints and shipping margin</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

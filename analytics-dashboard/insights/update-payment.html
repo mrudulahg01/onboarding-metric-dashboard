@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update payment | Subscription renewal analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/subscription-renewal.html#update-payment"><span aria-hidden="true">←</span> Subscription renewal funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Subscription renewal · Step 4 of 5</p>
+        <h1>Update payment</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Confirmed seats</dt>
+          <dd>4,032</dd>
+        </div>
+        <div>
+          <dt>Payment ready</dt>
+          <dd>3,773</dd>
+        </div>
+        <div>
+          <dt>Drop-off</dt>
+          <dd>6.4%</dd>
+          <dd class="insight-metric-context">259 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 11.1% of all exits in the Subscription renewal sample. Eligibility comes from completing the previous milestone, Confirm seats.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>9.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 9%"></span></div>
+              <p>170 of 1,888 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>5.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 5%"></span></div>
+              <p>62 of 1,232 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>3.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 3%"></span></div>
+              <p>27 of 912 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Expired cards or unclear invoice terms may prevent otherwise willing customers from proceeding.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“My card had expired, but I did not see the warning until I tried to renew.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Fix billing before renewal</h2>
+        <p>Flag expiring payment details early and offer the eligible billing methods in one place.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Payment readiness before renewal date</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Payment failures, unpaid invoices, and billing support volume</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

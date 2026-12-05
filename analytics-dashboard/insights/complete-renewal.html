@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renew subscription | Subscription renewal analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/subscription-renewal.html#complete-renewal"><span aria-hidden="true">←</span> Subscription renewal funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Subscription renewal · Step 5 of 5</p>
+        <h1>Renew subscription</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Payment ready</dt>
+          <dd>3,773</dd>
+        </div>
+        <div>
+          <dt>Subscription renewed</dt>
+          <dd>3,677</dd>
+        </div>
+        <div>
+          <dt>Drop-off</dt>
+          <dd>2.5%</dd>
+          <dd class="insight-metric-context">96 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 4.1% of all exits in the Subscription renewal sample. Eligibility comes from completing the previous milestone, Update payment.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>3.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 3%"></span></div>
+              <p>52 of 1,718 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>3.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 3%"></span></div>
+              <p>35 of 1,170 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>1.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 1%"></span></div>
+              <p>9 of 885 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Unclear final status may leave customers unsure whether their subscription and access are secured.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“I clicked Renew but could not tell whether the subscription was extended.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Confirm the renewed term</h2>
+        <p>Show the renewal dates, next charge, and receipt in a single confirmation.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Completed renewals per payment-ready customer</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Duplicate renewal requests and entitlement interruptions</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

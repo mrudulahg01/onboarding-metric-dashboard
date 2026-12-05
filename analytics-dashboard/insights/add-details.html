@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add details | Checkout analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/checkout.html#add-details"><span aria-hidden="true">←</span> Checkout funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Checkout · Step 2 of 5</p>
+        <h1>Add details</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Reviewed cart</dt>
+          <dd>7,588</dd>
+        </div>
+        <div>
+          <dt>Added details</dt>
+          <dd>7,275</dd>
+        </div>
+        <div>
+          <dt>Drop-off</dt>
+          <dd>4.1%</dd>
+          <dd class="insight-metric-context">313 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 10.0% of all exits in the Checkout sample. Eligibility comes from completing the previous milestone, Review cart.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>5.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 5%"></span></div>
+              <p>186 of 3,720 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>4.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 4%"></span></div>
+              <p>100 of 2,496 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>2.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 2%"></span></div>
+              <p>27 of 1,372 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Late or ambiguous address validation may cause retries and lost progress.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“It said my address was invalid but did not tell me which part to fix.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Validate details inline</h2>
+        <p>Keep entered values on errors and show field-specific guidance before customers continue.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Customer-details completion rate</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Address correction rate after purchase</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

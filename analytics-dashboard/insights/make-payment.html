@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make payment | Checkout analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/checkout.html#make-payment"><span aria-hidden="true">←</span> Checkout funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Checkout · Step 4 of 5</p>
+        <h1>Make payment</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Chose delivery</dt>
+          <dd>6,830</dd>
+        </div>
+        <div>
+          <dt>Payment authorized</dt>
+          <dd>4,979</dd>
+        </div>
+        <div class="insight-priority">
+          <dt>Drop-off</dt>
+          <dd>27.1%</dd>
+          <dd class="insight-metric-context">1,851 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 59.1% of all exits in the Checkout sample. Eligibility comes from completing the previous milestone, Choose delivery.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>38.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 38%"></span></div>
+              <p>1,249 of 3,287 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>21.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 21%"></span></div>
+              <p>473 of 2,252 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>10.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 10%"></span></div>
+              <p>129 of 1,291 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Generic card errors and lost form state may contribute to repeated attempts. The association needs validation with payment-provider logs.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“It just said Something went wrong. I tried my card four times and still do not know why it failed.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Recover failed payments</h2>
+        <p>Test actionable decline messages, preserve safe form state, and offer an alternative payment method.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Payment-step completion rate. Target a 4 percentage point lift</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Duplicate charges, fraud rate, and payment-provider cost</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

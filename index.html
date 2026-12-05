@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Onboarding analytics</title>
   <link rel="stylesheet" href="analytics-dashboard/styles.css">
+  <link rel="stylesheet" href="analytics-dashboard/funnel-popover.css">
+  <script src="analytics-dashboard/funnel-popover.js" defer></script>
 </head>
 <body>
   <main class="dashboard-shell">
+    <nav class="journey-nav" aria-label="Customer journeys">
+      <a href="index.html" aria-current="page">Onboarding</a>
+      <a href="analytics-dashboard/journeys/checkout.html">Checkout</a>
+      <a href="analytics-dashboard/journeys/integrations.html">Integrations</a>
+      <a href="analytics-dashboard/journeys/subscription-renewal.html">Subscription renewal</a>
+    </nav>
     <section class="headline" aria-labelledby="headline-title">
       <div class="headline-metric">
         <p class="sample-label">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
@@ -15,7 +23,7 @@
         <p class="headline-context">5,399 of 10,000 customers completed their first workflow.</p>
       </div>
       <div class="headline-priority">
-        <h2>Workspace connection is the biggest gap in this sample</h2>
+        <h2>Workspace connection accounts for the most exits</h2>
         <p>2,432 customers verified email without completing workspace connection.</p>
         <a class="primary-link" href="analytics-dashboard/insights/connect-workspace.html">Investigate workspace connection <span aria-hidden="true">→</span></a>
       </div>
@@ -23,82 +31,132 @@
 
     <section class="funnel" aria-labelledby="funnel-title" aria-describedby="funnel-note">
       <header class="funnel-heading">
-        <h2 id="funnel-title">Onboarding funnel</h2>
-        <p>Share of 10,000 starters who completed each milestone</p>
+        <div>
+          <h2 id="funnel-title">Onboarding funnel</h2>
+          <p>10,000 customers started this journey</p>
+        </div>
+        <ul class="funnel-key" aria-label="Funnel legend" role="list">
+          <li><span class="key-completed"></span> Completed</li>
+          <li><span class="key-drop-off"></span> Did not complete</li>
+        </ul>
       </header>
+      <p class="funnel-instructions" id="funnel-note">Hover, focus, or tap a stage for numbers. Select a milestone to open its insight.</p>
       <div class="funnel-panel">
         <div class="funnel-grid funnel-columns" aria-hidden="true">
           <span>Milestone</span>
-          <span class="retention">
-            <span class="scale-labels"><span>0%</span><span>50%</span><span>100%</span></span>
-            <span>Retained</span>
-          </span>
-          <span>Completed</span><span>Step drop-off</span>
+          <span class="retention"><span>Funnel stage</span><span>Retained</span></span>
+          <span>Completed</span>
+          <span>Step drop-off</span>
         </div>
         <ol class="funnel-list" role="list">
-        <li>
-          <a class="funnel-grid funnel-row" id="create-account" href="analytics-dashboard/insights/create-account.html">
-            <span class="step-name">Create account</span>
-            <span class="retention">
-              <span class="progress-track" aria-hidden="true"><span style="inline-size: 96.3%"></span></span>
-              <span class="metric retention-value">96.3%<span class="metric-label"> of starters</span></span>
-            </span>
+        <li class="funnel-item" id="create-account">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="analytics-dashboard/insights/create-account.html">Create account<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Create account" aria-controls="numbers-create-account" aria-describedby="numbers-create-account" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 0.000%; --end-inset: 1.850%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">96.3%<span class="metric-label"> of starters</span></span>
+            </button>
             <span class="metric completed">9,630<span class="metric-label"> completed</span></span>
             <span class="metric drop-off">3.7%<span class="metric-label"> step drop-off</span></span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
+          </div>
+          <div class="funnel-popover" id="numbers-create-account" role="tooltip" hidden>
+            <p class="funnel-popover-title">Create account <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>10,000</dd></div>
+              <div><dt>Completed</dt><dd>9,630</dd></div>
+              <div><dt>Did not complete</dt><dd>370</dd></div>
+              <div><dt>Step drop-off</dt><dd>3.7%</dd></div>
+              <div><dt>Share of all starters</dt><dd>96.3%</dd></div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a class="funnel-grid funnel-row" id="verify-email" href="analytics-dashboard/insights/verify-email.html">
-            <span class="step-name">Verify email</span>
-            <span class="retention">
-              <span class="progress-track" aria-hidden="true"><span style="inline-size: 87.8%"></span></span>
-              <span class="metric retention-value">87.8%<span class="metric-label"> of starters</span></span>
-            </span>
+        <li class="funnel-item" id="verify-email">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="analytics-dashboard/insights/verify-email.html">Verify email<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Verify email" aria-controls="numbers-verify-email" aria-describedby="numbers-verify-email" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 1.850%; --end-inset: 6.120%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">87.8%<span class="metric-label"> of starters</span></span>
+            </button>
             <span class="metric completed">8,776<span class="metric-label"> completed</span></span>
             <span class="metric drop-off">8.9%<span class="metric-label"> step drop-off</span></span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
+          </div>
+          <div class="funnel-popover" id="numbers-verify-email" role="tooltip" hidden>
+            <p class="funnel-popover-title">Verify email <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>9,630</dd></div>
+              <div><dt>Completed</dt><dd>8,776</dd></div>
+              <div><dt>Did not complete</dt><dd>854</dd></div>
+              <div><dt>Step drop-off</dt><dd>8.9%</dd></div>
+              <div><dt>Share of all starters</dt><dd>87.8%</dd></div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a class="funnel-grid funnel-row funnel-row-priority" id="connect-workspace" href="analytics-dashboard/insights/connect-workspace.html">
-            <span class="step-name">Connect workspace<span class="loss-note">Most exits</span></span>
-            <span class="retention">
-              <span class="progress-track" aria-hidden="true"><span style="inline-size: 63.4%"></span></span>
-              <span class="metric retention-value">63.4%<span class="metric-label"> of starters</span></span>
-            </span>
+        <li class="funnel-item" id="connect-workspace">
+          <div class="funnel-grid funnel-row funnel-row-priority">
+            <a class="stage-link" href="analytics-dashboard/insights/connect-workspace.html">Connect workspace<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Connect workspace" aria-controls="numbers-connect-workspace" aria-describedby="numbers-connect-workspace" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 6.120%; --end-inset: 18.280%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">63.4%<span class="metric-label"> of starters</span></span>
+            </button>
             <span class="metric completed">6,344<span class="metric-label"> completed</span></span>
-            <span class="metric drop-off">27.7%<span class="metric-label"> step drop-off</span></span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
+            <span class="metric drop-off">27.7%<span class="metric-label"> step drop-off</span><span class="loss-note">Most exits</span></span>
+          </div>
+          <div class="funnel-popover" id="numbers-connect-workspace" role="tooltip" hidden>
+            <p class="funnel-popover-title">Connect workspace <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>8,776</dd></div>
+              <div><dt>Completed</dt><dd>6,344</dd></div>
+              <div><dt>Did not complete</dt><dd>2,432</dd></div>
+              <div class="popover-drop-off"><dt>Step drop-off</dt><dd>27.7%</dd></div>
+              <div><dt>Share of all starters</dt><dd>63.4%</dd></div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a class="funnel-grid funnel-row" id="invite-teammates" href="analytics-dashboard/insights/invite-teammates.html">
-            <span class="step-name">Invite teammates</span>
-            <span class="retention">
-              <span class="progress-track" aria-hidden="true"><span style="inline-size: 58.1%"></span></span>
-              <span class="metric retention-value">58.1%<span class="metric-label"> of starters</span></span>
-            </span>
+        <li class="funnel-item" id="invite-teammates">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="analytics-dashboard/insights/invite-teammates.html">Invite teammates<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Invite teammates" aria-controls="numbers-invite-teammates" aria-describedby="numbers-invite-teammates" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 18.280%; --end-inset: 20.945%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">58.1%<span class="metric-label"> of starters</span></span>
+            </button>
             <span class="metric completed">5,811<span class="metric-label"> completed</span></span>
             <span class="metric drop-off">8.4%<span class="metric-label"> step drop-off</span></span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
+          </div>
+          <div class="funnel-popover" id="numbers-invite-teammates" role="tooltip" hidden>
+            <p class="funnel-popover-title">Invite teammates <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>6,344</dd></div>
+              <div><dt>Completed</dt><dd>5,811</dd></div>
+              <div><dt>Did not complete</dt><dd>533</dd></div>
+              <div><dt>Step drop-off</dt><dd>8.4%</dd></div>
+              <div><dt>Share of all starters</dt><dd>58.1%</dd></div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a class="funnel-grid funnel-row" id="first-value" href="analytics-dashboard/insights/first-value.html">
-            <span class="step-name">Complete first workflow</span>
-            <span class="retention">
-              <span class="progress-track" aria-hidden="true"><span style="inline-size: 54.0%"></span></span>
-              <span class="metric retention-value">54.0%<span class="metric-label"> of starters</span></span>
-            </span>
+        <li class="funnel-item" id="first-value">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="analytics-dashboard/insights/first-value.html">Complete first workflow<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Complete first workflow" aria-controls="numbers-first-value" aria-describedby="numbers-first-value" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 20.945%; --end-inset: 23.005%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">54.0%<span class="metric-label"> of starters</span></span>
+            </button>
             <span class="metric completed">5,399<span class="metric-label"> completed</span></span>
             <span class="metric drop-off">7.1%<span class="metric-label"> step drop-off</span></span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
+          </div>
+          <div class="funnel-popover" id="numbers-first-value" role="tooltip" hidden>
+            <p class="funnel-popover-title">Complete first workflow <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>5,811</dd></div>
+              <div><dt>Completed</dt><dd>5,399</dd></div>
+              <div><dt>Did not complete</dt><dd>412</dd></div>
+              <div><dt>Step drop-off</dt><dd>7.1%</dd></div>
+              <div><dt>Share of all starters</dt><dd>54.0%</dd></div>
+            </dl>
+          </div>
         </li>
         </ol>
       </div>
-      <p class="funnel-note" id="funnel-note">Step drop-off measures incomplete milestones among customers who completed the previous milestone. Create account uses all starters.</p>
+      <p class="funnel-note">Each stage starts at the width of its eligible cohort and narrows to the share of all starters who completed it. Step drop-off is measured against the previous milestone, with all starters eligible for the first step.</p>
     </section>
   </main>
 </body>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorize access | Integrations analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/integrations.html#authorize-access"><span aria-hidden="true">←</span> Integrations funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Integrations · Step 3 of 5</p>
+        <h1>Authorize access</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Account selected</dt>
+          <dd>4,642</dd>
+        </div>
+        <div>
+          <dt>Access authorized</dt>
+          <dd>3,450</dd>
+        </div>
+        <div class="insight-priority">
+          <dt>Drop-off</dt>
+          <dd>25.7%</dd>
+          <dd class="insight-metric-context">1,192 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 60.9% of all exits in the Integrations sample. Eligibility comes from completing the previous milestone, Select account.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>39.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 39%"></span></div>
+              <p>634 of 1,625 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>21.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 21%"></span></div>
+              <p>371 of 1,769 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>15.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 15%"></span></div>
+              <p>187 of 1,248 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Expired authorization sessions or unclear required permissions may contribute to exits during authorization.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“I approved the connection, but it returned an expired session error and made me start over.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Make authorization resilient</h2>
+        <p>Test a preflight permissions check, a clear explanation of access, and a retry that preserves the selected account.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Authorization completion rate. Target a 6 percentage point lift</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Unexpected permission grants and token refresh failures</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

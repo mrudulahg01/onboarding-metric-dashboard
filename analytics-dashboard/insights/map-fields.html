@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map fields | Integrations analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/integrations.html#map-fields"><span aria-hidden="true">←</span> Integrations funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Integrations · Step 4 of 5</p>
+        <h1>Map fields</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Access authorized</dt>
+          <dd>3,450</dd>
+        </div>
+        <div>
+          <dt>Fields mapped</dt>
+          <dd>3,220</dd>
+        </div>
+        <div>
+          <dt>Drop-off</dt>
+          <dd>6.7%</dd>
+          <dd class="insight-metric-context">230 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 11.8% of all exits in the Integrations sample. Eligibility comes from completing the previous milestone, Authorize access.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>8.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 8%"></span></div>
+              <p>79 of 991 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>7.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 7%"></span></div>
+              <p>98 of 1,398 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>5.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 5%"></span></div>
+              <p>53 of 1,061 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Unclear required fields and unfamiliar source labels may create avoidable mapping errors.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Growth</figcaption>
+            <blockquote>“A preview of one record would help us check the mapping before saving.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Preview field mappings</h2>
+        <p>Suggest common mappings and show a sample record with required fields highlighted.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Field-mapping completion rate</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Invalid records and post-sync mapping corrections</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

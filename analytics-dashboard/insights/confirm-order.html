@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm order | Checkout analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insight.css">
+</head>
+<body>
+  <main class="insight-shell">
+    <a class="insight-back" href="../../analytics-dashboard/journeys/checkout.html#confirm-order"><span aria-hidden="true">←</span> Checkout funnel</a>
+    <article class="insight-panel">
+      <header class="insight-header">
+        <p class="insight-position">Checkout · Step 5 of 5</p>
+        <h1>Confirm order</h1>
+
+        <p class="insight-sample">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <dl class="insight-metrics" aria-label="Step metrics">
+        <div>
+          <dt>Payment authorized</dt>
+          <dd>4,979</dd>
+        </div>
+        <div>
+          <dt>Order confirmed</dt>
+          <dd>4,870</dd>
+        </div>
+        <div>
+          <dt>Drop-off</dt>
+          <dd>2.2%</dd>
+          <dd class="insight-metric-context">109 customers</dd>
+        </div>
+      </dl>
+      <p class="insight-context">This milestone accounts for 3.5% of all exits in the Checkout sample. Eligibility comes from completing the previous milestone, Make payment.</p>
+      <section class="insight-evidence" aria-labelledby="segment-heading">
+        <div>
+          <h2 id="segment-heading">Drop-off by segment</h2>
+          <p>Share of eligible customers in each segment with an incomplete milestone.</p>
+          <ul class="segment-list" role="list">
+            <li>
+              <div class="segment-title">
+                <strong>Startup</strong>
+                <strong>3.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 3%"></span></div>
+              <p>61 of 2,038 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Growth</strong>
+                <strong>2.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 2%"></span></div>
+              <p>36 of 1,779 customers</p>
+            </li>
+            <li>
+              <div class="segment-title">
+                <strong>Enterprise</strong>
+                <strong>1.0%</strong>
+              </div>
+              <div class="segment-bar" aria-hidden="true"><span style="inline-size: 1%"></span></div>
+              <p>12 of 1,162 customers</p>
+            </li>
+          </ul>
+        </div>
+        <div class="insight-signals">
+          <h2>Hypothesis</h2>
+          <p>Uncertainty about whether payment succeeded may prevent customers from completing the final confirmation.</p>
+          <figure class="insight-quote">
+            <figcaption>Fictional support comment · Startup</figcaption>
+            <blockquote>“I paid but never saw an order number, so I was not sure whether it went through.”</blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="insight-action" aria-labelledby="next-action">
+        <h2 id="next-action">Make order status explicit</h2>
+        <p>Display a single clear confirmation state and send a receipt immediately after a successful order.</p>
+        <dl class="experiment-metrics">
+          <div>
+            <dt>Proposed success metric</dt>
+            <dd>Confirmed orders per payment authorization</dd>
+          </div>
+          <div>
+            <dt>Guardrails</dt>
+            <dd>Duplicate orders and receipt delivery failures</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

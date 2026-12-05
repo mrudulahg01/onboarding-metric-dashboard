@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout analytics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../funnel-popover.css">
+  <script src="../funnel-popover.js" defer></script>
+</head>
+<body>
+  <main class="dashboard-shell">
+    <nav class="journey-nav" aria-label="Customer journeys">
+      <a href="../../index.html">Onboarding</a>
+      <a href="checkout.html" aria-current="page">Checkout</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="subscription-renewal.html">Subscription renewal</a>
+    </nav>
+    <section class="headline" aria-labelledby="headline-title">
+      <div class="headline-metric">
+        <p class="sample-label">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+        <h1 id="headline-title">Checkout completion <span class="headline-value">60.9<span class="headline-unit">%</span></span></h1>
+        <p class="headline-context">4,870 of 8,000 customers confirmed an order.</p>
+      </div>
+      <div class="headline-priority">
+        <h2>Payment accounts for the most exits</h2>
+        <p>1,851 of 6,830 eligible customers did not complete this stage.</p>
+        <a class="primary-link" href="../insights/make-payment.html">Investigate payment <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="funnel" aria-labelledby="funnel-title" aria-describedby="funnel-note">
+      <header class="funnel-heading">
+        <div>
+          <h2 id="funnel-title">Checkout funnel</h2>
+          <p>8,000 customers started this journey</p>
+        </div>
+        <ul class="funnel-key" aria-label="Funnel legend" role="list">
+          <li><span class="key-completed"></span> Completed</li>
+          <li><span class="key-drop-off"></span> Did not complete</li>
+        </ul>
+      </header>
+      <p class="funnel-instructions" id="funnel-note">Hover, focus, or tap a stage for numbers. Select a milestone to open its insight.</p>
+      <div class="funnel-panel">
+        <div class="funnel-grid funnel-columns" aria-hidden="true">
+          <span>Milestone</span>
+          <span class="retention"><span>Funnel stage</span><span>Retained</span></span>
+          <span>Completed</span>
+          <span>Step drop-off</span>
+        </div>
+        <ol class="funnel-list" role="list">
+        <li class="funnel-item" id="view-cart">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="../insights/view-cart.html">Review cart<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Review cart" aria-controls="numbers-view-cart" aria-describedby="numbers-view-cart" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 0.000%; --end-inset: 2.575%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">94.9%<span class="metric-label"> of starters</span></span>
+            </button>
+            <span class="metric completed">7,588<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">5.1%<span class="metric-label"> step drop-off</span></span>
+          </div>
+          <div class="funnel-popover" id="numbers-view-cart" role="tooltip" hidden>
+            <p class="funnel-popover-title">Review cart <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>8,000</dd></div>
+              <div><dt>Completed</dt><dd>7,588</dd></div>
+              <div><dt>Did not complete</dt><dd>412</dd></div>
+              <div><dt>Step drop-off</dt><dd>5.1%</dd></div>
+              <div><dt>Share of all starters</dt><dd>94.9%</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="funnel-item" id="add-details">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="../insights/add-details.html">Add details<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Add details" aria-controls="numbers-add-details" aria-describedby="numbers-add-details" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 2.575%; --end-inset: 4.531%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">90.9%<span class="metric-label"> of starters</span></span>
+            </button>
+            <span class="metric completed">7,275<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">4.1%<span class="metric-label"> step drop-off</span></span>
+          </div>
+          <div class="funnel-popover" id="numbers-add-details" role="tooltip" hidden>
+            <p class="funnel-popover-title">Add details <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>7,588</dd></div>
+              <div><dt>Completed</dt><dd>7,275</dd></div>
+              <div><dt>Did not complete</dt><dd>313</dd></div>
+              <div><dt>Step drop-off</dt><dd>4.1%</dd></div>
+              <div><dt>Share of all starters</dt><dd>90.9%</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="funnel-item" id="select-delivery">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="../insights/select-delivery.html">Choose delivery<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Choose delivery" aria-controls="numbers-select-delivery" aria-describedby="numbers-select-delivery" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 4.531%; --end-inset: 7.313%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">85.4%<span class="metric-label"> of starters</span></span>
+            </button>
+            <span class="metric completed">6,830<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">6.1%<span class="metric-label"> step drop-off</span></span>
+          </div>
+          <div class="funnel-popover" id="numbers-select-delivery" role="tooltip" hidden>
+            <p class="funnel-popover-title">Choose delivery <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>7,275</dd></div>
+              <div><dt>Completed</dt><dd>6,830</dd></div>
+              <div><dt>Did not complete</dt><dd>445</dd></div>
+              <div><dt>Step drop-off</dt><dd>6.1%</dd></div>
+              <div><dt>Share of all starters</dt><dd>85.4%</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="funnel-item" id="make-payment">
+          <div class="funnel-grid funnel-row funnel-row-priority">
+            <a class="stage-link" href="../insights/make-payment.html">Make payment<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Make payment" aria-controls="numbers-make-payment" aria-describedby="numbers-make-payment" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 7.313%; --end-inset: 18.881%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">62.2%<span class="metric-label"> of starters</span></span>
+            </button>
+            <span class="metric completed">4,979<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">27.1%<span class="metric-label"> step drop-off</span><span class="loss-note">Most exits</span></span>
+          </div>
+          <div class="funnel-popover" id="numbers-make-payment" role="tooltip" hidden>
+            <p class="funnel-popover-title">Make payment <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>6,830</dd></div>
+              <div><dt>Completed</dt><dd>4,979</dd></div>
+              <div><dt>Did not complete</dt><dd>1,851</dd></div>
+              <div class="popover-drop-off"><dt>Step drop-off</dt><dd>27.1%</dd></div>
+              <div><dt>Share of all starters</dt><dd>62.2%</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="funnel-item" id="confirm-order">
+          <div class="funnel-grid funnel-row">
+            <a class="stage-link" href="../insights/confirm-order.html">Confirm order<span class="row-arrow" aria-hidden="true">→</span></a>
+            <button class="stage-trigger retention" type="button" aria-label="Show numbers for Confirm order" aria-controls="numbers-confirm-order" aria-describedby="numbers-confirm-order" aria-expanded="false">
+              <span class="stage-track" aria-hidden="true" style="--start-inset: 18.881%; --end-inset: 19.563%"><span></span></span>
+              <span class="metric retention-value" aria-hidden="true">60.9%<span class="metric-label"> of starters</span></span>
+            </button>
+            <span class="metric completed">4,870<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">2.2%<span class="metric-label"> step drop-off</span></span>
+          </div>
+          <div class="funnel-popover" id="numbers-confirm-order" role="tooltip" hidden>
+            <p class="funnel-popover-title">Confirm order <span>· 30 days</span></p>
+            <dl class="funnel-popover-metrics">
+              <div><dt>Eligible at this stage</dt><dd>4,979</dd></div>
+              <div><dt>Completed</dt><dd>4,870</dd></div>
+              <div><dt>Did not complete</dt><dd>109</dd></div>
+              <div><dt>Step drop-off</dt><dd>2.2%</dd></div>
+              <div><dt>Share of all starters</dt><dd>60.9%</dd></div>
+            </dl>
+          </div>
+        </li>
+        </ol>
+      </div>
+      <p class="funnel-note">Each stage starts at the width of its eligible cohort and narrows to the share of all starters who completed it. Step drop-off is measured against the previous milestone, with all starters eligible for the first step.</p>
+    </section>
+  </main>
+</body>
+</html>

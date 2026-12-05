@@ -36,6 +36,39 @@ body {
   padding-block: clamp(0.75rem, 3.75vw, 3.5rem);
 }
 
+.journey-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-block-end: 1rem;
+}
+
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.625rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.journey-nav a:hover {
+  background: #EDF3EF;
+}
+
+.journey-nav a[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .headline {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -127,6 +160,11 @@ body {
 }
 
 .funnel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.5rem 1rem;
   margin-block-end: 0.875rem;
 }
 
@@ -137,9 +175,40 @@ body {
   line-height: 1.2;
 }
 
-.funnel-heading p, .funnel-note {
+.funnel-heading p, .funnel-note, .funnel-instructions {
   font-size: 0.875rem;
 }
+
+.funnel-instructions {
+  margin: 0 0 0.625rem;
+  color: var(--muted);
+}
+
+.funnel-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.funnel-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.funnel-key span {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 2px;
+}
+
+.key-completed { background: var(--bar); }
+.key-drop-off { background: var(--track); }
 
 .funnel-panel {
   border: 1px solid var(--border);
@@ -149,7 +218,7 @@ body {
 
 .funnel-grid {
   display: grid;
-  grid-template-columns: minmax(10rem, 1fr) minmax(13rem, 1.7fr) minmax(4.75rem, 0.45fr) minmax(6rem, 0.55fr) 1rem;
+  grid-template-columns: minmax(10rem, 1fr) minmax(13rem, 1.7fr) minmax(4.75rem, 0.45fr) minmax(6rem, 0.55fr);
   align-items: center;
   column-gap: clamp(0.875rem, 2.2vw, 1.75rem);
   padding-inline: clamp(0.875rem, 2.5vw, 1.5rem);
@@ -170,39 +239,22 @@ body {
   gap: 0.75rem;
 }
 
-.scale-labels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
-
-.scale-labels span:nth-child(2) {
-  text-align: center;
-}
-
-.scale-labels span:last-child {
-  text-align: end;
-}
-
 .funnel-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.funnel-list li + li {
+.funnel-item {
+  scroll-margin-block: 1rem;
+}
+
+.funnel-item + .funnel-item {
   border-block-start: 1px solid var(--border);
 }
 
 .funnel-row {
-  min-block-size: 3.875rem;
-  padding-block: 0.6875rem;
-  color: var(--text);
-  text-decoration: none;
-  scroll-margin-block: 1rem;
+  min-block-size: 3.75rem;
 }
 
 .funnel-list li:last-child .funnel-row {
@@ -210,12 +262,10 @@ body {
   border-end-end-radius: 0.875rem;
 }
 
-.funnel-row:hover, .funnel-row:target {
+.funnel-item:hover .funnel-row,
+.funnel-item:focus-within .funnel-row,
+.funnel-item:target .funnel-row {
   background: #EDF3EF;
-}
-
-.funnel-row:focus-visible {
-  outline-offset: -3px;
 }
 
 .funnel-row-priority {
@@ -223,13 +273,28 @@ body {
   box-shadow: inset 3px 0 var(--warning);
 }
 
-.funnel-row-priority:hover, .funnel-row-priority:target {
+.funnel-item:hover .funnel-row-priority,
+.funnel-item:focus-within .funnel-row-priority,
+.funnel-item:target .funnel-row-priority {
   background: #FBEAD5;
 }
 
-.step-name {
+.stage-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  color: var(--text);
   font-weight: 650;
   line-height: 1.25;
+  text-decoration: none;
+}
+
+.stage-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
 }
 
 .loss-note {
@@ -240,18 +305,46 @@ body {
   font-weight: 650;
 }
 
-.progress-track {
-  display: block;
-  block-size: 0.625rem;
-  border-radius: 3px;
-  background: var(--track);
+.stage-trigger {
+  align-self: stretch;
+  min-block-size: 2.75rem;
+  padding: 0.1875rem 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 }
 
-.progress-track > span {
+.stage-trigger:focus-visible {
+  outline-offset: -2px;
+}
+
+.stage-track {
+  position: relative;
   display: block;
-  block-size: 100%;
-  border-radius: inherit;
+  align-self: stretch;
+  min-block-size: 1.5rem;
+}
+
+.stage-track::before {
+  position: absolute;
+  inset: 0 var(--start-inset);
+  background: var(--track);
+  content: "";
+}
+
+.stage-track > span {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--start-inset) 0, calc(100% - var(--start-inset)) 0, calc(100% - var(--end-inset)) 100%, var(--end-inset) 100%);
   background: var(--bar);
+}
+
+.funnel-item:hover .stage-track > span,
+.stage-trigger:focus-visible .stage-track > span {
+  background: var(--accent);
 }
 
 .metric {
@@ -279,7 +372,6 @@ body {
 }
 
 .row-arrow {
-  justify-self: end;
   color: var(--accent);
   font-size: 1.125rem;
   line-height: 1;
@@ -300,27 +392,26 @@ body {
   }
 
   .funnel-row {
-    grid-template-columns: auto minmax(0, 1fr) 1rem;
-    grid-template-areas: "step step arrow" "retained retained retained" "completed drop-off drop-off";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "step step" "retained retained" "completed drop-off";
     min-block-size: 0;
     row-gap: 0.375rem;
     column-gap: 0.875rem;
     padding-block: 0.625rem;
   }
 
-  .step-name { grid-area: step; }
+  .stage-link { grid-area: step; }
   .retention { grid-area: retained; }
   .completed { grid-area: completed; }
   .drop-off { grid-area: drop-off; }
-  .row-arrow { grid-area: arrow; }
 
   .retention {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.625rem;
   }
 
-  .progress-track {
-    block-size: 0.4375rem;
+  .stage-track {
+    min-block-size: 2.125rem;
   }
 
   .metric {
@@ -336,13 +427,19 @@ body {
     font-weight: 500;
   }
 
-  .loss-note {
-    display: inline-block;
-    margin: 0 0 0 0.375rem;
-  }
 }
 
 @media (max-width: 39rem) {
+  .journey-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-nav a {
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
   .headline {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -380,13 +477,16 @@ body {
     border-color: LinkText;
   }
 
-  .progress-track {
-    border: 1px solid CanvasText;
+  .stage-track::before, .stage-track > span {
     forced-color-adjust: none;
+  }
+
+  .stage-track::before {
+    border: 1px solid CanvasText;
     background: Canvas;
   }
 
-  .progress-track > span {
+  .stage-track > span {
     background: CanvasText;
   }
 }

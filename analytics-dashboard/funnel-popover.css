@@ -1,0 +1,63 @@
+.funnel-popover {
+  position: fixed;
+  z-index: 10;
+  inline-size: min(17.75rem, 100vw - 1.5rem);
+  max-block-size: calc(100vh - 1.5rem);
+  max-block-size: calc(100dvh - 1.5rem);
+  padding: 0.75rem 0.875rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  box-shadow: 0 0.375rem 1.5rem rgb(24 36 32 / 15%);
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.funnel-popover[hidden] {
+  display: none;
+}
+
+.funnel-popover-title {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.funnel-popover-metrics {
+  margin: 0;
+  padding-block-start: 0.45rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.funnel-popover-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.1875rem;
+  font-size: 0.8125rem;
+}
+
+.funnel-popover-metrics dt {
+  color: var(--muted);
+}
+
+.funnel-popover-metrics dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.funnel-popover-metrics .popover-drop-off dd {
+  color: var(--warning);
+}
+
+@media (forced-colors: active) {
+  .funnel-popover {
+    border-color: CanvasText;
+  }
+}
