@@ -4,95 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Onboarding analytics</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #111a16;
-      color: #eef3ea;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-block-size: 100vh;
-      min-block-size: 100svh;
-      display: grid;
-      place-items: center;
-      padding: clamp(1rem, 5vw, 4rem);
-    }
-
-    main {
-      inline-size: min(100%, 70rem);
-      padding: clamp(3rem, 7.5vw, 6.5rem) clamp(1.5rem, 8vw, 7rem);
-      border: 1px solid #405146;
-      border-radius: clamp(1rem, 2vw, 1.75rem);
-      background: radial-gradient(ellipse at 95% 0%, #344d3a, transparent 72%), #1b2a22;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.125rem, 2.1vw, 1.5rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.3;
-    }
-
-    .value {
-      display: block;
-      margin-block: clamp(1rem, 2.5vw, 1.75rem) clamp(1.125rem, 3vw, 2rem);
-      color: #d9f3ad;
-      font-size: clamp(4.5rem, 24vw, 13rem);
-      font-weight: 650;
-      letter-spacing: -0.04em;
-      line-height: 0.85;
-      white-space: nowrap;
-    }
-
-    .unit {
-      margin-inline-start: 0.1em;
-      font-size: 0.53em;
-      letter-spacing: -0.04em;
-    }
-
-    button {
-      min-block-size: 3.25rem;
-      min-inline-size: min(100%, 14rem);
-      padding: 0.75rem 1.125rem;
-      border: 1px solid transparent;
-      border-radius: 0.625rem;
-      background: #d9f3ad;
-      color: #1b2a22;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 650;
-      line-height: 1.4;
-    }
-
-    button:hover {
-      background: #ebffcd;
-    }
-
-    button:focus-visible {
-      outline: 2px solid #d9f3ad;
-      outline-offset: 4px;
-    }
-
-    @media (forced-colors: active) {
-      button {
-        border-color: ButtonText;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="analytics-dashboard/styles.css">
 </head>
 <body>
-  <main>
-    <!-- Onboarding, all customers, 30 days in PMhandyman/02-prototype/data.js. -->
-    <h1>Onboarding completion <span class="value">54<span class="unit">%</span></span></h1>
-    <button type="button" id="copy-task"><span aria-live="polite">Copy workspace review task</span></button>
+  <main class="dashboard-shell">
+    <section class="headline" aria-labelledby="headline-title">
+      <div>
+        <h1 id="headline-title">Onboarding completion <span class="headline-value">54<span class="headline-unit">%</span></span></h1>
+        <p class="headline-context">5,399 of 10,000 customers finished within 7 days.</p>
+      </div>
+      <button type="button" id="copy-task"><span aria-live="polite">Copy workspace review task</span></button>
+    </section>
+
+    <section class="funnel" aria-labelledby="funnel-title">
+      <header class="funnel-heading">
+        <h2 id="funnel-title">Onboarding funnel</h2>
+        <p>Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+      </header>
+      <div class="funnel-panel">
+        <div class="funnel-grid funnel-columns" aria-hidden="true">
+          <span>Step</span><span>Share of starters</span><span>Completed</span><span>Step drop-off</span>
+        </div>
+        <ol class="funnel-list" role="list">
+        <li>
+          <a class="funnel-grid funnel-row" id="create-account" href="analytics-dashboard/insights/create-account.html">
+            <span class="step-name">Create account</span>
+            <span class="progress-track" aria-hidden="true"><span style="inline-size: 96.3%"></span></span>
+            <span class="metric completed">9,630<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">3.7%<span class="metric-label"> drop-off</span></span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="funnel-grid funnel-row" id="verify-email" href="analytics-dashboard/insights/verify-email.html">
+            <span class="step-name">Verify email</span>
+            <span class="progress-track" aria-hidden="true"><span style="inline-size: 87.8%"></span></span>
+            <span class="metric completed">8,776<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">8.9%<span class="metric-label"> drop-off</span></span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="funnel-grid funnel-row" id="connect-workspace" href="analytics-dashboard/insights/connect-workspace.html">
+            <span class="step-name">Connect workspace</span>
+            <span class="progress-track" aria-hidden="true"><span style="inline-size: 63.4%"></span></span>
+            <span class="metric completed">6,344<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off drop-off-highest">27.7%<span class="metric-label"> drop-off</span><span class="loss-note">Most exits</span></span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="funnel-grid funnel-row" id="invite-teammates" href="analytics-dashboard/insights/invite-teammates.html">
+            <span class="step-name">Invite teammates</span>
+            <span class="progress-track" aria-hidden="true"><span style="inline-size: 58.1%"></span></span>
+            <span class="metric completed">5,811<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">8.4%<span class="metric-label"> drop-off</span></span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="funnel-grid funnel-row" id="first-value" href="analytics-dashboard/insights/first-value.html">
+            <span class="step-name">Reach first value</span>
+            <span class="progress-track" aria-hidden="true"><span style="inline-size: 54.0%"></span></span>
+            <span class="metric completed">5,399<span class="metric-label"> completed</span></span>
+            <span class="metric drop-off">7.1%<span class="metric-label"> drop-off</span></span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        </ol>
+      </div>
+      <p class="funnel-note">Bars show the share of all starters who completed each step. Drop-off is the share who reached a step without completing it.</p>
+    </section>
   </main>
   <script>
     const copyButton = document.querySelector('#copy-task');
