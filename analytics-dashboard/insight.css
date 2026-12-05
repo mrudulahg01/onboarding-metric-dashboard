@@ -1,8 +1,7 @@
 .insight-shell {
-  box-sizing: border-box;
-  inline-size: min(100%, 57rem);
+  inline-size: min(100%, 62rem);
   margin-inline: auto;
-  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+  padding: clamp(1rem, 3.5vw, 2.75rem) clamp(1rem, 3.5vw, 2rem);
 }
 
 .insight-back {
@@ -21,21 +20,17 @@
   text-underline-offset: 0.2em;
 }
 
-.insight-back:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
 .insight-panel {
-  padding: clamp(1.375rem, 5vw, 3.5rem);
+  padding: clamp(1rem, 4vw, 2.5rem);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
-  background: radial-gradient(ellipse at 100% 0%, #344d3a, transparent 60%), var(--surface);
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgb(24 36 32 / 4%);
 }
 
 .insight-header h1 {
   margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 6vw, 3.75rem);
+  font-size: clamp(1.875rem, 5.5vw, 3rem);
   letter-spacing: -0.045em;
   line-height: 1.08;
 }
@@ -49,26 +44,32 @@
 }
 
 .insight-position {
-  margin-block-end: 0.75rem;
-  color: var(--accent);
-  font-weight: 650;
+  margin-block-end: 0.625rem;
+  font-weight: 600;
+}
+
+.insight-lead {
+  max-inline-size: 60ch;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  line-height: 1.45;
 }
 
 .insight-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
-  border-block: 1px solid var(--border);
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
 }
 
 .insight-metrics > div {
   min-inline-size: 0;
-  padding-block: 1.125rem;
-  padding-inline-end: 0.375rem;
+  padding: 0.875rem clamp(0.5rem, 2.5vw, 1.125rem);
 }
 
 .insight-metrics > div + div {
-  padding-inline-start: clamp(0.375rem, 2.5vw, 1.25rem);
   border-inline-start: 1px solid var(--border);
 }
 
@@ -93,6 +94,12 @@
 
 .insight-priority {
   color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.insight-priority dt,
+.insight-priority .insight-metric-context {
+  color: inherit;
 }
 
 .insight-context {
@@ -103,27 +110,128 @@
 }
 
 .insight-explanation,
-.insight-action {
-  margin-block-start: 1.5rem;
+.insight-action,
+.insight-evidence {
+  margin-block-start: clamp(1.375rem, 3vw, 1.875rem);
 }
 
 .insight-explanation h2,
-.insight-action h2 {
+.insight-action h2,
+.insight-evidence h2 {
   margin: 0 0 0.375rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
 }
 
 .insight-explanation p,
-.insight-action p {
+.insight-action p,
+.insight-evidence p {
   margin: 0;
   max-inline-size: 60ch;
   color: var(--muted);
   line-height: 1.5;
 }
 
-.insight-action {
-  padding: 1rem 1.125rem;
-  border-inline-start: 2px solid var(--accent);
-  border-radius: 0 0.5rem 0.5rem 0;
+.insight-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 2rem);
+  padding-block-start: clamp(1.375rem, 3vw, 1.875rem);
+  border-block-start: 1px solid var(--border);
+}
+
+.segment-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.segment-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.25rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.segment-bar {
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: 100vw;
+  background: var(--track);
+}
+
+.segment-bar span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--bar);
+}
+
+.segment-list p {
+  margin-block-start: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.insight-quote {
+  margin: 0.875rem 0 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
   background: var(--canvas);
+}
+
+.insight-quote figcaption {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.insight-quote blockquote {
+  margin: 0.375rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.insight-action {
+  padding: clamp(0.875rem, 3vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.75rem;
+  background: #f3f7f4;
+}
+
+.experiment-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 1.5rem;
+  margin: 1rem 0 0;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.experiment-metrics dt {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.experiment-metrics dd {
+  margin: 0.125rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 39rem) {
+  .insight-evidence,
+  .experiment-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 30rem) {
+  .insight-metrics dt {
+    min-block-size: 2.8em;
+  }
 }

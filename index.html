@@ -9,90 +9,97 @@
 <body>
   <main class="dashboard-shell">
     <section class="headline" aria-labelledby="headline-title">
-      <div>
+      <div class="headline-metric">
+        <p class="sample-label">Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
         <h1 id="headline-title">Onboarding completion <span class="headline-value">54<span class="headline-unit">%</span></span></h1>
-        <p class="headline-context">5,399 of 10,000 customers finished within 7 days.</p>
+        <p class="headline-context">5,399 of 10,000 customers completed their first workflow.</p>
       </div>
-      <button type="button" id="copy-task"><span aria-live="polite">Copy workspace review task</span></button>
+      <div class="headline-priority">
+        <h2>Workspace connection is the biggest gap in this sample</h2>
+        <p>2,432 customers verified email without completing workspace connection.</p>
+        <a class="primary-link" href="analytics-dashboard/insights/connect-workspace.html">Investigate workspace connection <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <section class="funnel" aria-labelledby="funnel-title">
+    <section class="funnel" aria-labelledby="funnel-title" aria-describedby="funnel-note">
       <header class="funnel-heading">
         <h2 id="funnel-title">Onboarding funnel</h2>
-        <p>Fictional 30-day sample · Sep 29–Oct 28, 2026</p>
+        <p>Share of 10,000 starters who completed each milestone</p>
       </header>
       <div class="funnel-panel">
         <div class="funnel-grid funnel-columns" aria-hidden="true">
-          <span>Step</span><span>Share of starters</span><span>Completed</span><span>Step drop-off</span>
+          <span>Milestone</span>
+          <span class="retention">
+            <span class="scale-labels"><span>0%</span><span>50%</span><span>100%</span></span>
+            <span>Retained</span>
+          </span>
+          <span>Completed</span><span>Step drop-off</span>
         </div>
         <ol class="funnel-list" role="list">
         <li>
           <a class="funnel-grid funnel-row" id="create-account" href="analytics-dashboard/insights/create-account.html">
             <span class="step-name">Create account</span>
-            <span class="progress-track" aria-hidden="true"><span style="inline-size: 96.3%"></span></span>
+            <span class="retention">
+              <span class="progress-track" aria-hidden="true"><span style="inline-size: 96.3%"></span></span>
+              <span class="metric retention-value">96.3%<span class="metric-label"> of starters</span></span>
+            </span>
             <span class="metric completed">9,630<span class="metric-label"> completed</span></span>
-            <span class="metric drop-off">3.7%<span class="metric-label"> drop-off</span></span>
+            <span class="metric drop-off">3.7%<span class="metric-label"> step drop-off</span></span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="funnel-grid funnel-row" id="verify-email" href="analytics-dashboard/insights/verify-email.html">
             <span class="step-name">Verify email</span>
-            <span class="progress-track" aria-hidden="true"><span style="inline-size: 87.8%"></span></span>
+            <span class="retention">
+              <span class="progress-track" aria-hidden="true"><span style="inline-size: 87.8%"></span></span>
+              <span class="metric retention-value">87.8%<span class="metric-label"> of starters</span></span>
+            </span>
             <span class="metric completed">8,776<span class="metric-label"> completed</span></span>
-            <span class="metric drop-off">8.9%<span class="metric-label"> drop-off</span></span>
+            <span class="metric drop-off">8.9%<span class="metric-label"> step drop-off</span></span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="funnel-grid funnel-row" id="connect-workspace" href="analytics-dashboard/insights/connect-workspace.html">
-            <span class="step-name">Connect workspace</span>
-            <span class="progress-track" aria-hidden="true"><span style="inline-size: 63.4%"></span></span>
+          <a class="funnel-grid funnel-row funnel-row-priority" id="connect-workspace" href="analytics-dashboard/insights/connect-workspace.html">
+            <span class="step-name">Connect workspace<span class="loss-note">Most exits</span></span>
+            <span class="retention">
+              <span class="progress-track" aria-hidden="true"><span style="inline-size: 63.4%"></span></span>
+              <span class="metric retention-value">63.4%<span class="metric-label"> of starters</span></span>
+            </span>
             <span class="metric completed">6,344<span class="metric-label"> completed</span></span>
-            <span class="metric drop-off drop-off-highest">27.7%<span class="metric-label"> drop-off</span><span class="loss-note">Most exits</span></span>
+            <span class="metric drop-off">27.7%<span class="metric-label"> step drop-off</span></span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="funnel-grid funnel-row" id="invite-teammates" href="analytics-dashboard/insights/invite-teammates.html">
             <span class="step-name">Invite teammates</span>
-            <span class="progress-track" aria-hidden="true"><span style="inline-size: 58.1%"></span></span>
+            <span class="retention">
+              <span class="progress-track" aria-hidden="true"><span style="inline-size: 58.1%"></span></span>
+              <span class="metric retention-value">58.1%<span class="metric-label"> of starters</span></span>
+            </span>
             <span class="metric completed">5,811<span class="metric-label"> completed</span></span>
-            <span class="metric drop-off">8.4%<span class="metric-label"> drop-off</span></span>
+            <span class="metric drop-off">8.4%<span class="metric-label"> step drop-off</span></span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="funnel-grid funnel-row" id="first-value" href="analytics-dashboard/insights/first-value.html">
-            <span class="step-name">Reach first value</span>
-            <span class="progress-track" aria-hidden="true"><span style="inline-size: 54.0%"></span></span>
+            <span class="step-name">Complete first workflow</span>
+            <span class="retention">
+              <span class="progress-track" aria-hidden="true"><span style="inline-size: 54.0%"></span></span>
+              <span class="metric retention-value">54.0%<span class="metric-label"> of starters</span></span>
+            </span>
             <span class="metric completed">5,399<span class="metric-label"> completed</span></span>
-            <span class="metric drop-off">7.1%<span class="metric-label"> drop-off</span></span>
+            <span class="metric drop-off">7.1%<span class="metric-label"> step drop-off</span></span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         </ol>
       </div>
-      <p class="funnel-note">Bars show the share of all starters who completed each step. Drop-off is the share who reached a step without completing it.</p>
+      <p class="funnel-note" id="funnel-note">Step drop-off measures incomplete milestones among customers who completed the previous milestone. Create account uses all starters.</p>
     </section>
   </main>
-  <script>
-    const copyButton = document.querySelector('#copy-task');
-    const buttonLabel = copyButton.querySelector('span');
-    const defaultLabel = buttonLabel.textContent;
-    const task = 'Review the workspace connection step and identify where new customers get stuck.';
-    let resetLabel;
-
-    copyButton.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(task);
-        buttonLabel.textContent = 'Task copied';
-      } catch {
-        buttonLabel.textContent = 'Try copying again';
-      }
-      clearTimeout(resetLabel);
-      resetLabel = setTimeout(() => { buttonLabel.textContent = defaultLabel; }, 3000);
-    });
-  </script>
 </body>
 </html>
