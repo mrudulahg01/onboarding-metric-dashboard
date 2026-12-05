@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onboarding analytics</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111a16;
+      color: #eef3ea;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100vh;
+      min-block-size: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 5vw, 4rem);
+    }
+
+    main {
+      inline-size: min(100%, 70rem);
+      padding: clamp(3rem, 7.5vw, 6.5rem) clamp(1.5rem, 8vw, 7rem);
+      border: 1px solid #405146;
+      border-radius: clamp(1rem, 2vw, 1.75rem);
+      background: radial-gradient(ellipse at 95% 0%, #344d3a, transparent 72%), #1b2a22;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.125rem, 2.1vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    .value {
+      display: block;
+      margin-block: clamp(1rem, 2.5vw, 1.75rem) clamp(1.125rem, 3vw, 2rem);
+      color: #d9f3ad;
+      font-size: clamp(4.5rem, 24vw, 13rem);
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      line-height: 0.85;
+      white-space: nowrap;
+    }
+
+    .unit {
+      margin-inline-start: 0.1em;
+      font-size: 0.53em;
+      letter-spacing: -0.04em;
+    }
+
+    button {
+      min-block-size: 3.25rem;
+      min-inline-size: min(100%, 14rem);
+      padding: 0.75rem 1.125rem;
+      border: 1px solid transparent;
+      border-radius: 0.625rem;
+      background: #d9f3ad;
+      color: #1b2a22;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    button:hover {
+      background: #ebffcd;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #d9f3ad;
+      outline-offset: 4px;
+    }
+
+    @media (forced-colors: active) {
+      button {
+        border-color: ButtonText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Onboarding, all customers, 30 days in PMhandyman/02-prototype/data.js. -->
+    <h1>Onboarding completion <span class="value">54<span class="unit">%</span></span></h1>
+    <button type="button" id="copy-task"><span aria-live="polite">Copy workspace review task</span></button>
+  </main>
+  <script>
+    const copyButton = document.querySelector('#copy-task');
+    const buttonLabel = copyButton.querySelector('span');
+    const defaultLabel = buttonLabel.textContent;
+    const task = 'Review the workspace connection step and identify where new customers get stuck.';
+    let resetLabel;
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(task);
+        buttonLabel.textContent = 'Task copied';
+      } catch {
+        buttonLabel.textContent = 'Try copying again';
+      }
+      clearTimeout(resetLabel);
+      resetLabel = setTimeout(() => { buttonLabel.textContent = defaultLabel; }, 3000);
+    });
+  </script>
+</body>
+</html>
